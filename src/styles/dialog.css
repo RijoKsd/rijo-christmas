@@ -1,0 +1,99 @@
+dialog {
+  border: 0;
+  border-radius: 22px;
+  padding: 26px;
+  width: min(400px, 100% - 32px);
+  background: var(--cream);
+  color: var(--ink);
+  box-shadow: 0 30px 80px #2b0410;
+}
+dialog::backdrop {
+  background: #3a0410b3;
+}
+dialog h2 {
+  font:
+    400 30px/1.1 'Berkshire Swash',
+    Georgia,
+    serif;
+  margin: 0 0 6px;
+}
+dialog p {
+  margin: 0 0 14px;
+  font-size: 16px;
+}
+label {
+  display: block;
+  font-weight: 700;
+  margin-top: 12px;
+}
+input {
+  width: 100%;
+  margin-top: 4px;
+  padding: 11px 13px;
+  font:
+    16px 'Nunito Sans',
+    system-ui,
+    sans-serif;
+  color: var(--ink);
+  background: #fff;
+  border: 2px solid #d9b9a0;
+  border-radius: 11px;
+}
+.row {
+  display: flex;
+  gap: 8px;
+  margin-top: 18px;
+}
+.row button {
+  min-height: 48px;
+  font-size: 16px;
+  padding: 0 18px;
+}
+.row > * {
+  flex: 1;
+}
+.btn {
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  color: var(--red);
+  text-decoration: none;
+  border: 2px solid var(--red);
+  border-radius: 13px;
+}
+.btn:hover {
+  background: #f6dcc0;
+}
+.row .second {
+  background: none;
+  color: var(--red);
+  border: 2px solid var(--red);
+}
+.row .second:hover {
+  background: #f6dcc0;
+}
+#close {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  width: 46px;
+  min-height: 46px;
+}
+dialog h2 {
+  padding-right: 40px;
+}
+.go {
+  background: var(--red);
+  color: var(--cream);
+}
+.go:hover {
+  background: #7d0b20;
+}
+#out {
+  display: block;
+  min-height: 1.5em;
+  margin-top: 12px;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+  user-select: all;
+}

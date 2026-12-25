@@ -1,0 +1,125 @@
+#dock {
+  position: absolute;
+  left: 50%;
+  bottom: 58px;
+  translate: -50% 0;
+  width: min(480px, 100% - 20px);
+  pointer-events: auto;
+}
+#bar {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  background: var(--cream);
+  border-radius: 18px;
+  padding: 5px;
+  box-shadow: 0 10px 30px #2b041066;
+}
+button {
+  font:
+    700 13px/1.2 'Nunito Sans',
+    system-ui,
+    sans-serif;
+  color: var(--ink);
+  background: none;
+  border: 0;
+  border-radius: 13px;
+  min-height: 56px;
+  padding: 6px 2px;
+  cursor: pointer;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 3px;
+}
+button svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+button:hover {
+  background: #f6dcc0;
+}
+button[aria-pressed='true'] {
+  background: var(--red);
+  color: var(--cream);
+}
+#bar :focus-visible {
+  outline-color: var(--red);
+  outline-offset: -3px;
+}
+#hint {
+  margin: 7px 0 0;
+  font-size: 13px;
+  text-align: center;
+  text-shadow: 0 1px 8px #2b0410;
+}
+#tag {
+  position: absolute;
+  left: 50%;
+  bottom: 164px;
+  width: min(340px, 100% - 40px);
+  background: var(--cream);
+  color: var(--ink);
+  font:
+    400 22px/1.25 'Berkshire Swash',
+    Georgia,
+    serif;
+  padding: 20px 22px 20px 50px;
+  border-radius: 26px 8px 8px 26px;
+  box-shadow: 0 14px 34px #2b041088;
+  translate: -50% 24px;
+  rotate: -2deg;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.35s,
+    translate 0.35s,
+    visibility 0.35s;
+}
+#tag::before {
+  content: '';
+  position: absolute;
+  left: 18px;
+  top: 50%;
+  width: 16px;
+  height: 16px;
+  margin-top: -8px;
+  border-radius: 50%;
+  background: var(--red);
+  box-shadow: 0 0 0 3px #d9a441;
+}
+#tag.on {
+  opacity: 1;
+  visibility: visible;
+  translate: -50% 0;
+}
+#by-line {
+  position: absolute;
+  left: 16px;
+  bottom: max(6px, env(safe-area-inset-bottom, 0px));
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  color: var(--cream);
+  font-size: 14px;
+  text-decoration: none;
+  text-shadow: 0 1px 8px #2b0410;
+}
+#by-line b {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+#by-line svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  flex: none;
+}

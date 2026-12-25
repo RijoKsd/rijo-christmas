@@ -1,0 +1,107 @@
+@media (min-aspect-ratio: 5/4) {
+  header {
+    left: clamp(24px, 6vw, 110px);
+    right: auto;
+    top: 39%;
+    translate: 0 -50%;
+    width: min(37vw, 600px);
+    padding: 0;
+    text-align: left;
+  }
+  h1 {
+    font-size: clamp(34px, min(6.6vw, 15vh), 104px);
+  }
+  header p {
+    margin: 14px 0 0;
+  }
+  #cover {
+    left: clamp(24px, 6vw, 110px);
+    right: auto;
+    top: 42%;
+    translate: 0 -50%;
+    width: min(38vw, 600px);
+    padding: 0;
+    text-align: left;
+  }
+  #cover p {
+    font-size: clamp(36px, min(6.6vw, 15vh), 100px);
+  }
+  #cover p + p {
+    font-size: clamp(20px, 2.4vw, 32px);
+  }
+  #open {
+    left: clamp(24px, 6vw, 110px);
+    translate: 0 0;
+    bottom: clamp(20px, 14vh, 120px);
+  }
+  .closed header {
+    transform-origin: left;
+  }
+  #by-line {
+    left: clamp(24px, 6vw, 110px);
+  }
+  #dock {
+    left: clamp(24px, 6vw, 110px);
+    translate: 0 0;
+    bottom: clamp(50px, 8vh, 72px);
+    width: min(440px, 40vw);
+  }
+  #hint {
+    text-align: left;
+  }
+  #tag {
+    left: clamp(24px, 6vw, 110px);
+    bottom: clamp(146px, 23vh, 200px);
+    translate: 0 24px;
+    width: min(380px, 37vw);
+  }
+  #tag.on {
+    translate: 0 0;
+  }
+}
+/* leave room for the host's corner badge on phones */
+@media (max-aspect-ratio: 5/4) and (max-width: 900px) {
+  html:has(#nl-badge-frame) #dock {
+    bottom: 62px;
+  }
+  html:has(#nl-badge-frame) #tag {
+    bottom: 168px;
+  }
+}
+@media (max-aspect-ratio: 5/4) {
+  .in #wish,
+  .in #from,
+  .in #when {
+    opacity: 0;
+  }
+}
+@media (max-height: 520px) {
+  #by-line {
+    left: auto;
+    right: 16px;
+    top: 4px;
+    bottom: auto;
+  }
+  #dock {
+    bottom: 14px;
+  }
+  #tag {
+    bottom: 92px;
+  }
+  #wish,
+  #hint {
+    display: none;
+  }
+  header {
+    top: 36%;
+  }
+  button {
+    min-height: 48px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

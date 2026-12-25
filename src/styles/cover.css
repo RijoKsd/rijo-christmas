@@ -1,0 +1,70 @@
+#cover {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  padding: clamp(24px, 6vh, 60px) 20px 0;
+  text-align: center;
+  text-shadow: 0 1px 14px #2b041099;
+  transition:
+    opacity 0.5s,
+    visibility 0.5s;
+}
+#cover p {
+  margin: 0;
+  font:
+    400 clamp(40px, 12vw, 72px)/1.04 'Berkshire Swash',
+    Georgia,
+    serif;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+#cover p + p {
+  font-size: clamp(21px, 5.6vw, 28px);
+  margin-top: 10px;
+}
+#open {
+  position: absolute;
+  left: 50%;
+  bottom: max(76px, 9vh);
+  translate: -50% 0;
+  pointer-events: auto;
+  background: var(--cream);
+  color: var(--ink);
+  font:
+    400 26px/1 'Berkshire Swash',
+    Georgia,
+    serif;
+  padding: 18px 34px;
+  border-radius: 40px;
+  min-height: 62px;
+  white-space: nowrap;
+  box-shadow: 0 10px 34px #2b041088;
+  transition:
+    opacity 0.4s,
+    visibility 0.4s;
+  animation: beat 1.7s infinite;
+}
+#open:disabled {
+  animation: none;
+  opacity: 0.75;
+  cursor: wait;
+}
+@keyframes beat {
+  0%,
+  60%,
+  100% {
+    transform: scale(1);
+  }
+  30% {
+    transform: scale(1.07);
+  }
+}
+body:not(.closed) #cover,
+body:not(.closed) #open,
+.opening #cover,
+.opening #open {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
